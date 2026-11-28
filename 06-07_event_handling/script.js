@@ -45,6 +45,25 @@ function moveShooter(event){
 
     squares[shooterIndex].classList.add('shooter');
 }
+
+function checkGameOver() {
+    if (bombsRemoved.length === bombs.length){
+        endGame("u win");
+        return
+    }
+    if(bombs[bombs.length -1] >= totalSquares - width){
+        endGame("u lose");
+        return
+    }
+}
+
+function endGame(message){
+    alert(message);
+    clearInterval(timerId);
+    documentTimeline.removeEventListener("keydown", moveShooter);
+    documentTimeline.removeEventListener("keydown", shoot);
+}
+
 function shoot(event){
     console.log(event); 
     if(event.code !== "KeyF") retern;
@@ -120,8 +139,8 @@ function moveBombs(){
 
     //3 draw bomb
     drawBombs();
-
     //4 
+    checkGameOver();
     
 }
 
